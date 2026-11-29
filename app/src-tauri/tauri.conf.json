@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "logiclab-app",
-  "version": "0.1.0",
-  "identifier": "com.cr1phy.logiclab-app",
+  "productName": "LogicLab",
+  "version": "1.0.0",
+  "identifier": "com.cr1phy.logiclab",
   "build": {
     "beforeDevCommand": "bun run dev",
     "devUrl": "http://localhost:5173",
@@ -16,7 +16,14 @@
         "width": 1280,
         "height": 820,
         "minWidth": 720,
-        "minHeight": 520
+        "minHeight": 520,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "trafficLightPosition": {
+          "x": 18,
+          "y": 25
+        },
+        "backgroundColor": "#040d1c"
       }
     ],
     "security": {
@@ -32,6 +39,12 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "macOS": {
+      "files": {
+        "Resources/ru.lproj/InfoPlist.strings": "locales/ru.lproj/InfoPlist.strings",
+        "Resources/en.lproj/InfoPlist.strings": "locales/en.lproj/InfoPlist.strings"
+      }
+    }
   }
 }
