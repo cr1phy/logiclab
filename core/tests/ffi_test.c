@@ -51,6 +51,20 @@ int main(void)
     }
     CHECK(miho_evaluate("1", NULL, 0, &result, error, sizeof error) == MIHO_OK);
     CHECK(result == 1 && error[0] == '\0');
+    {
+        /* miho_simplify: size query, too-small buffer, success, and invalid arguments. */
+        const char* names[] = {"A", "B"};
+        char out[256];
+        size_t required = 0;
+        CHECK(miho_simplify("(A & B) | (A & ~B)", names, 2, 1, NULL, 0, &required, error, sizeof error) == MIHO_BUFFER_TOO_SMALL);
+        CHECK(required > 10);
+        CHECK(miho_simplify("(A & B) | (A & ~B)", names, 2, 1, out, 5, &required, error, sizeof error) == MIHO_BUFFER_TOO_SMALL);
+        CHECK(miho_simplify("(A & B) | (A & ~B)", names, 2, 1, out, sizeof out, &required, error, sizeof error) == MIHO_OK);
+        CHECK(strlen(out) + 1 == required && strstr(out, "\"minimal\":\"A\"") != NULL && strstr(out, "\"form\":\"dnf\"") != NULL);
+        CHECK(miho_simplify("A", names, 2, 2, out, sizeof out, &required, error, sizeof error) == MIHO_INVALID_ARGUMENT);
+        CHECK(miho_simplify("A & C", names, 2, 0, out, sizeof out, &required, error, sizeof error) == MIHO_EXPRESSION_ERROR);
+        CHECK(miho_simplify("A", NULL, 1, 0, out, sizeof out, &required, error, sizeof error) == MIHO_INVALID_ARGUMENT);
+    }
     puts("C ABI checks passed");
     return EXIT_SUCCESS;
 }
