@@ -1,0 +1,1224 @@
+{
+  "basics-01": {
+    "gates": [
+      {
+        "id": 1,
+        "kind": "INPUT",
+        "variable": "A",
+        "x": 40,
+        "y": 40
+      },
+      {
+        "id": 2,
+        "kind": "OUTPUT",
+        "variable": "Y",
+        "x": 200,
+        "y": 40
+      }
+    ],
+    "wires": [
+      {
+        "id": 1,
+        "input": 0,
+        "to": 2,
+        "from": 1
+      }
+    ]
+  },
+  "basics-02": {
+    "gates": [
+      {
+        "id": 1,
+        "kind": "INPUT",
+        "variable": "A",
+        "x": 40,
+        "y": 40
+      },
+      {
+        "id": 2,
+        "kind": "NOT",
+        "x": 200,
+        "y": 40
+      },
+      {
+        "id": 3,
+        "kind": "OUTPUT",
+        "variable": "Y",
+        "x": 360,
+        "y": 40
+      }
+    ],
+    "wires": [
+      {
+        "id": 1,
+        "input": 0,
+        "to": 2,
+        "from": 1
+      },
+      {
+        "id": 2,
+        "input": 0,
+        "to": 3,
+        "from": 2
+      }
+    ]
+  },
+  "basics-03": {
+    "gates": [
+      {
+        "id": 1,
+        "kind": "INPUT",
+        "variable": "A",
+        "x": 40,
+        "y": 40
+      },
+      {
+        "id": 2,
+        "kind": "INPUT",
+        "variable": "B",
+        "x": 40,
+        "y": 160
+      },
+      {
+        "id": 3,
+        "kind": "AND",
+        "x": 200,
+        "y": 40
+      },
+      {
+        "id": 4,
+        "kind": "OUTPUT",
+        "variable": "Y",
+        "x": 360,
+        "y": 40
+      }
+    ],
+    "wires": [
+      {
+        "id": 1,
+        "input": 0,
+        "to": 3,
+        "from": 1
+      },
+      {
+        "id": 2,
+        "input": 1,
+        "to": 3,
+        "from": 2
+      },
+      {
+        "id": 3,
+        "input": 0,
+        "to": 4,
+        "from": 3
+      }
+    ]
+  },
+  "basics-04": {
+    "gates": [
+      {
+        "id": 1,
+        "kind": "INPUT",
+        "variable": "A",
+        "x": 40,
+        "y": 40
+      },
+      {
+        "id": 2,
+        "kind": "INPUT",
+        "variable": "B",
+        "x": 40,
+        "y": 160
+      },
+      {
+        "id": 3,
+        "kind": "OR",
+        "x": 200,
+        "y": 40
+      },
+      {
+        "id": 4,
+        "kind": "OUTPUT",
+        "variable": "Y",
+        "x": 360,
+        "y": 40
+      }
+    ],
+    "wires": [
+      {
+        "id": 1,
+        "input": 0,
+        "to": 3,
+        "from": 1
+      },
+      {
+        "id": 2,
+        "input": 1,
+        "to": 3,
+        "from": 2
+      },
+      {
+        "id": 3,
+        "input": 0,
+        "to": 4,
+        "from": 3
+      }
+    ]
+  },
+  "basics-05": {
+    "gates": [
+      {
+        "id": 1,
+        "kind": "INPUT",
+        "variable": "A",
+        "x": 40,
+        "y": 40
+      },
+      {
+        "id": 2,
+        "kind": "INPUT",
+        "variable": "B",
+        "x": 40,
+        "y": 160
+      },
+      {
+        "id": 3,
+        "kind": "XOR",
+        "x": 200,
+        "y": 40
+      },
+      {
+        "id": 4,
+        "kind": "OUTPUT",
+        "variable": "Y",
+        "x": 360,
+        "y": 40
+      }
+    ],
+    "wires": [
+      {
+        "id": 1,
+        "input": 0,
+        "to": 3,
+        "from": 1
+      },
+      {
+        "id": 2,
+        "input": 1,
+        "to": 3,
+        "from": 2
+      },
+      {
+        "id": 3,
+        "input": 0,
+        "to": 4,
+        "from": 3
+      }
+    ]
+  },
+  "basics-06": {
+    "gates": [
+      {
+        "id": 1,
+        "kind": "INPUT",
+        "variable": "S",
+        "x": 40,
+        "y": 40
+      },
+      {
+        "id": 2,
+        "kind": "INPUT",
+        "variable": "A",
+        "x": 40,
+        "y": 160
+      },
+      {
+        "id": 3,
+        "kind": "INPUT",
+        "variable": "B",
+        "x": 40,
+        "y": 280
+      },
+      {
+        "id": 4,
+        "kind": "NOT",
+        "x": 200,
+        "y": 40
+      },
+      {
+        "id": 5,
+        "kind": "AND",
+        "x": 360,
+        "y": 40
+      },
+      {
+        "id": 6,
+        "kind": "AND",
+        "x": 200,
+        "y": 160
+      },
+      {
+        "id": 7,
+        "kind": "OR",
+        "x": 520,
+        "y": 40
+      },
+      {
+        "id": 8,
+        "kind": "OUTPUT",
+        "variable": "Y",
+        "x": 680,
+        "y": 40
+      }
+    ],
+    "wires": [
+      {
+        "id": 1,
+        "input": 0,
+        "to": 4,
+        "from": 1
+      },
+      {
+        "id": 2,
+        "input": 0,
+        "to": 5,
+        "from": 4
+      },
+      {
+        "id": 3,
+        "input": 1,
+        "to": 5,
+        "from": 2
+      },
+      {
+        "id": 4,
+        "input": 0,
+        "to": 6,
+        "from": 1
+      },
+      {
+        "id": 5,
+        "input": 1,
+        "to": 6,
+        "from": 3
+      },
+      {
+        "id": 6,
+        "input": 0,
+        "to": 7,
+        "from": 5
+      },
+      {
+        "id": 7,
+        "input": 1,
+        "to": 7,
+        "from": 6
+      },
+      {
+        "id": 8,
+        "input": 0,
+        "to": 8,
+        "from": 7
+      }
+    ]
+  },
+  "basics-07": {
+    "gates": [
+      {
+        "id": 1,
+        "kind": "INPUT",
+        "variable": "A",
+        "x": 40,
+        "y": 40
+      },
+      {
+        "id": 2,
+        "kind": "NAND",
+        "x": 200,
+        "y": 40
+      },
+      {
+        "id": 3,
+        "kind": "OUTPUT",
+        "variable": "Y",
+        "x": 360,
+        "y": 40
+      }
+    ],
+    "wires": [
+      {
+        "id": 1,
+        "input": 0,
+        "to": 2,
+        "from": 1
+      },
+      {
+        "id": 2,
+        "input": 1,
+        "to": 2,
+        "from": 1
+      },
+      {
+        "id": 3,
+        "input": 0,
+        "to": 3,
+        "from": 2
+      }
+    ]
+  },
+  "basics-08": {
+    "gates": [
+      {
+        "id": 1,
+        "kind": "INPUT",
+        "variable": "A",
+        "x": 40,
+        "y": 40
+      },
+      {
+        "id": 2,
+        "kind": "INPUT",
+        "variable": "B",
+        "x": 40,
+        "y": 160
+      },
+      {
+        "id": 3,
+        "kind": "NAND",
+        "x": 200,
+        "y": 40
+      },
+      {
+        "id": 4,
+        "kind": "NAND",
+        "x": 360,
+        "y": 40
+      },
+      {
+        "id": 5,
+        "kind": "OUTPUT",
+        "variable": "Y",
+        "x": 520,
+        "y": 40
+      }
+    ],
+    "wires": [
+      {
+        "id": 1,
+        "input": 0,
+        "to": 3,
+        "from": 1
+      },
+      {
+        "id": 2,
+        "input": 1,
+        "to": 3,
+        "from": 2
+      },
+      {
+        "id": 3,
+        "input": 0,
+        "to": 4,
+        "from": 3
+      },
+      {
+        "id": 4,
+        "input": 1,
+        "to": 4,
+        "from": 3
+      },
+      {
+        "id": 5,
+        "input": 0,
+        "to": 5,
+        "from": 4
+      }
+    ]
+  },
+  "basics-09": {
+    "gates": [
+      {
+        "id": 1,
+        "kind": "INPUT",
+        "variable": "A",
+        "x": 40,
+        "y": 40
+      },
+      {
+        "id": 2,
+        "kind": "INPUT",
+        "variable": "B",
+        "x": 40,
+        "y": 160
+      },
+      {
+        "id": 3,
+        "kind": "NAND",
+        "x": 200,
+        "y": 40
+      },
+      {
+        "id": 4,
+        "kind": "NAND",
+        "x": 200,
+        "y": 160
+      },
+      {
+        "id": 5,
+        "kind": "NAND",
+        "x": 360,
+        "y": 40
+      },
+      {
+        "id": 6,
+        "kind": "OUTPUT",
+        "variable": "Y",
+        "x": 520,
+        "y": 40
+      }
+    ],
+    "wires": [
+      {
+        "id": 1,
+        "input": 0,
+        "to": 3,
+        "from": 1
+      },
+      {
+        "id": 2,
+        "input": 1,
+        "to": 3,
+        "from": 1
+      },
+      {
+        "id": 3,
+        "input": 0,
+        "to": 4,
+        "from": 2
+      },
+      {
+        "id": 4,
+        "input": 1,
+        "to": 4,
+        "from": 2
+      },
+      {
+        "id": 5,
+        "input": 0,
+        "to": 5,
+        "from": 3
+      },
+      {
+        "id": 6,
+        "input": 1,
+        "to": 5,
+        "from": 4
+      },
+      {
+        "id": 7,
+        "input": 0,
+        "to": 6,
+        "from": 5
+      }
+    ]
+  },
+  "basics-10": {
+    "gates": [
+      {
+        "id": 1,
+        "kind": "INPUT",
+        "variable": "A",
+        "x": 40,
+        "y": 40
+      },
+      {
+        "id": 2,
+        "kind": "INPUT",
+        "variable": "B",
+        "x": 40,
+        "y": 160
+      },
+      {
+        "id": 3,
+        "kind": "NOR",
+        "x": 200,
+        "y": 40
+      },
+      {
+        "id": 4,
+        "kind": "NOR",
+        "x": 360,
+        "y": 40
+      },
+      {
+        "id": 5,
+        "kind": "OUTPUT",
+        "variable": "Y",
+        "x": 520,
+        "y": 40
+      }
+    ],
+    "wires": [
+      {
+        "id": 1,
+        "input": 0,
+        "to": 3,
+        "from": 1
+      },
+      {
+        "id": 2,
+        "input": 1,
+        "to": 3,
+        "from": 2
+      },
+      {
+        "id": 3,
+        "input": 0,
+        "to": 4,
+        "from": 3
+      },
+      {
+        "id": 4,
+        "input": 1,
+        "to": 4,
+        "from": 3
+      },
+      {
+        "id": 5,
+        "input": 0,
+        "to": 5,
+        "from": 4
+      }
+    ]
+  },
+  "basics-11": {
+    "gates": [
+      {
+        "id": 1,
+        "kind": "INPUT",
+        "variable": "A",
+        "x": 40,
+        "y": 40
+      },
+      {
+        "id": 2,
+        "kind": "INPUT",
+        "variable": "B",
+        "x": 40,
+        "y": 160
+      },
+      {
+        "id": 3,
+        "kind": "NAND",
+        "x": 200,
+        "y": 40
+      },
+      {
+        "id": 4,
+        "kind": "NAND",
+        "x": 360,
+        "y": 40
+      },
+      {
+        "id": 5,
+        "kind": "NAND",
+        "x": 360,
+        "y": 160
+      },
+      {
+        "id": 6,
+        "kind": "NAND",
+        "x": 520,
+        "y": 40
+      },
+      {
+        "id": 7,
+        "kind": "OUTPUT",
+        "variable": "Y",
+        "x": 680,
+        "y": 40
+      }
+    ],
+    "wires": [
+      {
+        "id": 1,
+        "input": 0,
+        "to": 3,
+        "from": 1
+      },
+      {
+        "id": 2,
+        "input": 1,
+        "to": 3,
+        "from": 2
+      },
+      {
+        "id": 3,
+        "input": 0,
+        "to": 4,
+        "from": 1
+      },
+      {
+        "id": 4,
+        "input": 1,
+        "to": 4,
+        "from": 3
+      },
+      {
+        "id": 5,
+        "input": 0,
+        "to": 5,
+        "from": 2
+      },
+      {
+        "id": 6,
+        "input": 1,
+        "to": 5,
+        "from": 3
+      },
+      {
+        "id": 7,
+        "input": 0,
+        "to": 6,
+        "from": 4
+      },
+      {
+        "id": 8,
+        "input": 1,
+        "to": 6,
+        "from": 5
+      },
+      {
+        "id": 9,
+        "input": 0,
+        "to": 7,
+        "from": 6
+      }
+    ]
+  },
+  "basics-12": {
+    "gates": [
+      {
+        "id": 1,
+        "kind": "INPUT",
+        "variable": "A",
+        "x": 40,
+        "y": 40
+      },
+      {
+        "id": 2,
+        "kind": "INPUT",
+        "variable": "B",
+        "x": 40,
+        "y": 160
+      },
+      {
+        "id": 3,
+        "kind": "XOR",
+        "x": 200,
+        "y": 40
+      },
+      {
+        "id": 4,
+        "kind": "AND",
+        "x": 200,
+        "y": 160
+      },
+      {
+        "id": 5,
+        "kind": "OUTPUT",
+        "variable": "S",
+        "x": 360,
+        "y": 40
+      },
+      {
+        "id": 6,
+        "kind": "OUTPUT",
+        "variable": "C",
+        "x": 360,
+        "y": 160
+      }
+    ],
+    "wires": [
+      {
+        "id": 1,
+        "input": 0,
+        "to": 3,
+        "from": 1
+      },
+      {
+        "id": 2,
+        "input": 1,
+        "to": 3,
+        "from": 2
+      },
+      {
+        "id": 3,
+        "input": 0,
+        "to": 4,
+        "from": 1
+      },
+      {
+        "id": 4,
+        "input": 1,
+        "to": 4,
+        "from": 2
+      },
+      {
+        "id": 5,
+        "input": 0,
+        "to": 5,
+        "from": 3
+      },
+      {
+        "id": 6,
+        "input": 0,
+        "to": 6,
+        "from": 4
+      }
+    ]
+  },
+  "basics-13": {
+    "gates": [
+      {
+        "id": 1,
+        "kind": "INPUT",
+        "variable": "A",
+        "x": 40,
+        "y": 40
+      },
+      {
+        "id": 2,
+        "kind": "INPUT",
+        "variable": "B",
+        "x": 40,
+        "y": 160
+      },
+      {
+        "id": 3,
+        "kind": "INPUT",
+        "variable": "C",
+        "x": 40,
+        "y": 280
+      },
+      {
+        "id": 4,
+        "kind": "AND",
+        "x": 200,
+        "y": 40
+      },
+      {
+        "id": 5,
+        "kind": "OR",
+        "x": 200,
+        "y": 160
+      },
+      {
+        "id": 6,
+        "kind": "AND",
+        "x": 360,
+        "y": 40
+      },
+      {
+        "id": 7,
+        "kind": "OR",
+        "x": 520,
+        "y": 40
+      },
+      {
+        "id": 8,
+        "kind": "OUTPUT",
+        "variable": "Y",
+        "x": 680,
+        "y": 40
+      }
+    ],
+    "wires": [
+      {
+        "id": 1,
+        "input": 0,
+        "to": 4,
+        "from": 1
+      },
+      {
+        "id": 2,
+        "input": 1,
+        "to": 4,
+        "from": 2
+      },
+      {
+        "id": 3,
+        "input": 0,
+        "to": 5,
+        "from": 1
+      },
+      {
+        "id": 4,
+        "input": 1,
+        "to": 5,
+        "from": 2
+      },
+      {
+        "id": 5,
+        "input": 0,
+        "to": 6,
+        "from": 5
+      },
+      {
+        "id": 6,
+        "input": 1,
+        "to": 6,
+        "from": 3
+      },
+      {
+        "id": 7,
+        "input": 0,
+        "to": 7,
+        "from": 4
+      },
+      {
+        "id": 8,
+        "input": 1,
+        "to": 7,
+        "from": 6
+      },
+      {
+        "id": 9,
+        "input": 0,
+        "to": 8,
+        "from": 7
+      }
+    ]
+  },
+  "basics-14": {
+    "gates": [
+      {
+        "id": 1,
+        "kind": "INPUT",
+        "variable": "A",
+        "x": 40,
+        "y": 40
+      },
+      {
+        "id": 2,
+        "kind": "INPUT",
+        "variable": "B",
+        "x": 40,
+        "y": 160
+      },
+      {
+        "id": 3,
+        "kind": "XOR",
+        "x": 200,
+        "y": 40
+      },
+      {
+        "id": 4,
+        "kind": "AND",
+        "x": 200,
+        "y": 160
+      },
+      {
+        "id": 5,
+        "kind": "OUTPUT",
+        "variable": "S",
+        "x": 360,
+        "y": 40
+      },
+      {
+        "id": 6,
+        "kind": "OUTPUT",
+        "variable": "C",
+        "x": 360,
+        "y": 160
+      }
+    ],
+    "wires": [
+      {
+        "id": 1,
+        "input": 0,
+        "to": 3,
+        "from": 1
+      },
+      {
+        "id": 2,
+        "input": 1,
+        "to": 3,
+        "from": 2
+      },
+      {
+        "id": 3,
+        "input": 0,
+        "to": 4,
+        "from": 1
+      },
+      {
+        "id": 4,
+        "input": 1,
+        "to": 4,
+        "from": 2
+      },
+      {
+        "id": 5,
+        "input": 0,
+        "to": 5,
+        "from": 3
+      },
+      {
+        "id": 6,
+        "input": 0,
+        "to": 6,
+        "from": 4
+      }
+    ]
+  },
+  "basics-15": {
+    "gates": [
+      {
+        "id": 1,
+        "kind": "INPUT",
+        "variable": "S",
+        "x": 40,
+        "y": 40
+      },
+      {
+        "id": 2,
+        "kind": "INPUT",
+        "variable": "A",
+        "x": 40,
+        "y": 160
+      },
+      {
+        "id": 3,
+        "kind": "INPUT",
+        "variable": "B",
+        "x": 40,
+        "y": 280
+      },
+      {
+        "id": 4,
+        "kind": "NOT",
+        "x": 200,
+        "y": 40
+      },
+      {
+        "id": 5,
+        "kind": "AND",
+        "x": 360,
+        "y": 40
+      },
+      {
+        "id": 6,
+        "kind": "AND",
+        "x": 200,
+        "y": 160
+      },
+      {
+        "id": 7,
+        "kind": "OR",
+        "x": 520,
+        "y": 40
+      },
+      {
+        "id": 8,
+        "kind": "OUTPUT",
+        "variable": "Y",
+        "x": 680,
+        "y": 40
+      }
+    ],
+    "wires": [
+      {
+        "id": 1,
+        "input": 0,
+        "to": 4,
+        "from": 1
+      },
+      {
+        "id": 2,
+        "input": 0,
+        "to": 5,
+        "from": 4
+      },
+      {
+        "id": 3,
+        "input": 1,
+        "to": 5,
+        "from": 2
+      },
+      {
+        "id": 4,
+        "input": 0,
+        "to": 6,
+        "from": 1
+      },
+      {
+        "id": 5,
+        "input": 1,
+        "to": 6,
+        "from": 3
+      },
+      {
+        "id": 6,
+        "input": 0,
+        "to": 7,
+        "from": 5
+      },
+      {
+        "id": 7,
+        "input": 1,
+        "to": 7,
+        "from": 6
+      },
+      {
+        "id": 8,
+        "input": 0,
+        "to": 8,
+        "from": 7
+      }
+    ]
+  },
+  "basics-16": {
+    "gates": [
+      {
+        "id": 1,
+        "kind": "INPUT",
+        "variable": "A",
+        "x": 40,
+        "y": 40
+      },
+      {
+        "id": 2,
+        "kind": "INPUT",
+        "variable": "B",
+        "x": 40,
+        "y": 160
+      },
+      {
+        "id": 3,
+        "kind": "INPUT",
+        "variable": "K",
+        "x": 40,
+        "y": 280
+      },
+      {
+        "id": 4,
+        "kind": "XOR",
+        "x": 200,
+        "y": 40
+      },
+      {
+        "id": 5,
+        "kind": "XOR",
+        "x": 360,
+        "y": 40
+      },
+      {
+        "id": 6,
+        "kind": "AND",
+        "x": 200,
+        "y": 160
+      },
+      {
+        "id": 7,
+        "kind": "AND",
+        "x": 360,
+        "y": 160
+      },
+      {
+        "id": 8,
+        "kind": "OR",
+        "x": 520,
+        "y": 40
+      },
+      {
+        "id": 9,
+        "kind": "OUTPUT",
+        "variable": "S",
+        "x": 680,
+        "y": 40
+      },
+      {
+        "id": 10,
+        "kind": "OUTPUT",
+        "variable": "C",
+        "x": 680,
+        "y": 160
+      }
+    ],
+    "wires": [
+      {
+        "id": 1,
+        "input": 0,
+        "to": 4,
+        "from": 1
+      },
+      {
+        "id": 2,
+        "input": 1,
+        "to": 4,
+        "from": 2
+      },
+      {
+        "id": 3,
+        "input": 0,
+        "to": 5,
+        "from": 4
+      },
+      {
+        "id": 4,
+        "input": 1,
+        "to": 5,
+        "from": 3
+      },
+      {
+        "id": 5,
+        "input": 0,
+        "to": 6,
+        "from": 1
+      },
+      {
+        "id": 6,
+        "input": 1,
+        "to": 6,
+        "from": 2
+      },
+      {
+        "id": 7,
+        "input": 0,
+        "to": 7,
+        "from": 4
+      },
+      {
+        "id": 8,
+        "input": 1,
+        "to": 7,
+        "from": 3
+      },
+      {
+        "id": 9,
+        "input": 0,
+        "to": 8,
+        "from": 6
+      },
+      {
+        "id": 10,
+        "input": 1,
+        "to": 8,
+        "from": 7
+      },
+      {
+        "id": 11,
+        "input": 0,
+        "to": 9,
+        "from": 5
+      },
+      {
+        "id": 12,
+        "input": 0,
+        "to": 10,
+        "from": 8
+      }
+    ]
+  }
+}

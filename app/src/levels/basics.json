@@ -1,0 +1,936 @@
+{
+  "format": "logiclab-pack",
+  "version": 1,
+  "id": "basics",
+  "title": {
+    "ru": "Основы",
+    "en": "Basics"
+  },
+  "levels": [
+    {
+      "format": "logiclab-level",
+      "version": 1,
+      "id": "basics-01",
+      "title": {
+        "ru": "Провод",
+        "en": "Wire"
+      },
+      "description": {
+        "ru": "Воспроизведите таблицу истинности.",
+        "en": "Reproduce the truth table."
+      },
+      "kind": "table",
+      "inputs": [
+        "A"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "target": {
+        "table": {
+          "Y": "01"
+        }
+      },
+      "constraints": {
+        "allowedGates": [],
+        "maxGates": null
+      },
+      "stars": {
+        "gates": 0
+      },
+      "hints": [
+        {
+          "ru": "Соедините A с Y.",
+          "en": "Connect A to Y."
+        }
+      ],
+      "start": null
+    },
+    {
+      "format": "logiclab-level",
+      "version": 1,
+      "id": "basics-02",
+      "title": {
+        "ru": "Отрицание",
+        "en": "Negation"
+      },
+      "description": {
+        "ru": "Воспроизведите таблицу истинности.",
+        "en": "Reproduce the truth table."
+      },
+      "kind": "table",
+      "inputs": [
+        "A"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "target": {
+        "table": {
+          "Y": "10"
+        }
+      },
+      "constraints": {
+        "allowedGates": [
+          "NOT",
+          "AND",
+          "OR",
+          "XOR",
+          "NAND",
+          "NOR",
+          "XNOR"
+        ],
+        "maxGates": null
+      },
+      "stars": {
+        "gates": 1
+      },
+      "hints": [
+        {
+          "ru": "Инвертируйте A.",
+          "en": "Invert A."
+        }
+      ],
+      "start": null
+    },
+    {
+      "format": "logiclab-level",
+      "version": 1,
+      "id": "basics-03",
+      "title": {
+        "ru": "И",
+        "en": "AND"
+      },
+      "description": {
+        "ru": "Воспроизведите таблицу истинности.",
+        "en": "Reproduce the truth table."
+      },
+      "kind": "table",
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "target": {
+        "table": {
+          "Y": "0001"
+        }
+      },
+      "constraints": {
+        "allowedGates": [
+          "NOT",
+          "AND",
+          "OR",
+          "XOR",
+          "NAND",
+          "NOR",
+          "XNOR"
+        ],
+        "maxGates": null
+      },
+      "stars": {
+        "gates": 1
+      },
+      "hints": [
+        {
+          "ru": "Попробуйте AND.",
+          "en": "Try AND."
+        }
+      ],
+      "start": null
+    },
+    {
+      "format": "logiclab-level",
+      "version": 1,
+      "id": "basics-04",
+      "title": {
+        "ru": "ИЛИ",
+        "en": "OR"
+      },
+      "description": {
+        "ru": "Воспроизведите таблицу истинности.",
+        "en": "Reproduce the truth table."
+      },
+      "kind": "table",
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "target": {
+        "table": {
+          "Y": "0111"
+        }
+      },
+      "constraints": {
+        "allowedGates": [
+          "NOT",
+          "AND",
+          "OR",
+          "XOR",
+          "NAND",
+          "NOR",
+          "XNOR"
+        ],
+        "maxGates": null
+      },
+      "stars": {
+        "gates": 1
+      },
+      "hints": [
+        {
+          "ru": "Попробуйте OR.",
+          "en": "Try OR."
+        }
+      ],
+      "start": null
+    },
+    {
+      "format": "logiclab-level",
+      "version": 1,
+      "id": "basics-05",
+      "title": {
+        "ru": "Исключающее ИЛИ",
+        "en": "XOR"
+      },
+      "description": {
+        "ru": "Постройте схему по формуле.",
+        "en": "Build the circuit described by the formula."
+      },
+      "kind": "formula",
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "target": {
+        "formula": {
+          "Y": "A ^ B"
+        }
+      },
+      "constraints": {
+        "allowedGates": [
+          "NOT",
+          "AND",
+          "OR",
+          "XOR",
+          "NAND",
+          "NOR",
+          "XNOR"
+        ],
+        "maxGates": null
+      },
+      "stars": {
+        "gates": 1
+      },
+      "hints": [
+        {
+          "ru": "Попробуйте XOR.",
+          "en": "Try XOR."
+        }
+      ],
+      "start": null
+    },
+    {
+      "format": "logiclab-level",
+      "version": 1,
+      "id": "basics-06",
+      "title": {
+        "ru": "Мультиплексор",
+        "en": "Multiplexer"
+      },
+      "description": {
+        "ru": "Постройте схему по формуле.",
+        "en": "Build the circuit described by the formula."
+      },
+      "kind": "formula",
+      "inputs": [
+        "S",
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "target": {
+        "formula": {
+          "Y": "(~S & A) | (S & B)"
+        }
+      },
+      "constraints": {
+        "allowedGates": [
+          "NOT",
+          "AND",
+          "OR",
+          "XOR",
+          "NAND",
+          "NOR",
+          "XNOR"
+        ],
+        "maxGates": null
+      },
+      "stars": {
+        "gates": 4
+      },
+      "hints": [
+        {
+          "ru": "Обработайте каждую ветвь отдельно.",
+          "en": "Enable each branch separately."
+        }
+      ],
+      "start": null
+    },
+    {
+      "format": "logiclab-level",
+      "version": 1,
+      "id": "basics-07",
+      "title": {
+        "ru": "НЕ из NAND",
+        "en": "NOT from NAND"
+      },
+      "description": {
+        "ru": "Используйте только указанный базис.",
+        "en": "Use only the specified basis."
+      },
+      "kind": "basis",
+      "inputs": [
+        "A"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "target": {
+        "table": {
+          "Y": "10"
+        }
+      },
+      "constraints": {
+        "allowedGates": [
+          "NAND"
+        ],
+        "maxGates": null
+      },
+      "stars": {
+        "gates": 1
+      },
+      "hints": [
+        {
+          "ru": "Одинаковые входы дают инверсию.",
+          "en": "Tying both pins together inverts the signal."
+        }
+      ],
+      "start": null
+    },
+    {
+      "format": "logiclab-level",
+      "version": 1,
+      "id": "basics-08",
+      "title": {
+        "ru": "И из NAND",
+        "en": "AND from NAND"
+      },
+      "description": {
+        "ru": "Используйте только указанный базис.",
+        "en": "Use only the specified basis."
+      },
+      "kind": "basis",
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "target": {
+        "table": {
+          "Y": "0001"
+        }
+      },
+      "constraints": {
+        "allowedGates": [
+          "NAND"
+        ],
+        "maxGates": null
+      },
+      "stars": {
+        "gates": 2
+      },
+      "hints": [
+        {
+          "ru": "Одинаковые входы дают инверсию.",
+          "en": "Tying both pins together inverts the signal."
+        }
+      ],
+      "start": null
+    },
+    {
+      "format": "logiclab-level",
+      "version": 1,
+      "id": "basics-09",
+      "title": {
+        "ru": "ИЛИ из NAND",
+        "en": "OR from NAND"
+      },
+      "description": {
+        "ru": "Используйте только указанный базис.",
+        "en": "Use only the specified basis."
+      },
+      "kind": "basis",
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "target": {
+        "table": {
+          "Y": "0111"
+        }
+      },
+      "constraints": {
+        "allowedGates": [
+          "NAND"
+        ],
+        "maxGates": null
+      },
+      "stars": {
+        "gates": 3
+      },
+      "hints": [
+        {
+          "ru": "Одинаковые входы дают инверсию.",
+          "en": "Tying both pins together inverts the signal."
+        }
+      ],
+      "start": null
+    },
+    {
+      "format": "logiclab-level",
+      "version": 1,
+      "id": "basics-10",
+      "title": {
+        "ru": "ИЛИ из NOR",
+        "en": "OR from NOR"
+      },
+      "description": {
+        "ru": "Используйте только указанный базис.",
+        "en": "Use only the specified basis."
+      },
+      "kind": "basis",
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "target": {
+        "table": {
+          "Y": "0111"
+        }
+      },
+      "constraints": {
+        "allowedGates": [
+          "NOR"
+        ],
+        "maxGates": null
+      },
+      "stars": {
+        "gates": 2
+      },
+      "hints": [
+        {
+          "ru": "Одинаковые входы дают инверсию.",
+          "en": "Tying both pins together inverts the signal."
+        }
+      ],
+      "start": null
+    },
+    {
+      "format": "logiclab-level",
+      "version": 1,
+      "id": "basics-11",
+      "title": {
+        "ru": "Четыре NAND",
+        "en": "Four NAND gates"
+      },
+      "description": {
+        "ru": "Уложитесь в заданный лимит вентилей.",
+        "en": "Stay within the gate budget."
+      },
+      "kind": "budget",
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "target": {
+        "table": {
+          "Y": "0110"
+        }
+      },
+      "constraints": {
+        "allowedGates": [
+          "NAND"
+        ],
+        "maxGates": 4
+      },
+      "stars": {
+        "gates": 4
+      },
+      "hints": [
+        {
+          "ru": "Используйте первый NAND в обеих ветвях.",
+          "en": "Reuse the first NAND in both branches."
+        }
+      ],
+      "start": null
+    },
+    {
+      "format": "logiclab-level",
+      "version": 1,
+      "id": "basics-12",
+      "title": {
+        "ru": "Полусумматор",
+        "en": "Half adder"
+      },
+      "description": {
+        "ru": "Воспроизведите таблицу истинности.",
+        "en": "Reproduce the truth table."
+      },
+      "kind": "table",
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "S",
+        "C"
+      ],
+      "target": {
+        "table": {
+          "S": "0110",
+          "C": "0001"
+        }
+      },
+      "constraints": {
+        "allowedGates": [
+          "NOT",
+          "AND",
+          "OR",
+          "XOR",
+          "NAND",
+          "NOR",
+          "XNOR"
+        ],
+        "maxGates": null
+      },
+      "stars": {
+        "gates": 2
+      },
+      "hints": [
+        {
+          "ru": "Сумма — это XOR.",
+          "en": "XOR produces the sum."
+        }
+      ],
+      "start": null
+    },
+    {
+      "format": "logiclab-level",
+      "version": 1,
+      "id": "basics-13",
+      "title": {
+        "ru": "Большинство",
+        "en": "Majority"
+      },
+      "description": {
+        "ru": "Воспроизведите таблицу истинности.",
+        "en": "Reproduce the truth table."
+      },
+      "kind": "table",
+      "inputs": [
+        "A",
+        "B",
+        "C"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "target": {
+        "table": {
+          "Y": "00010111"
+        }
+      },
+      "constraints": {
+        "allowedGates": [
+          "NOT",
+          "AND",
+          "OR",
+          "XOR",
+          "NAND",
+          "NOR",
+          "XNOR"
+        ],
+        "maxGates": null
+      },
+      "stars": {
+        "gates": 4
+      },
+      "hints": [
+        {
+          "ru": "Разберите случаи A = B и A ≠ B.",
+          "en": "Consider equal and unequal A and B."
+        }
+      ],
+      "start": null
+    },
+    {
+      "format": "logiclab-level",
+      "version": 1,
+      "id": "basics-14",
+      "title": {
+        "ru": "Ремонт полусумматора",
+        "en": "Repair a half adder"
+      },
+      "description": {
+        "ru": "Исправьте стартовую схему.",
+        "en": "Repair the starting circuit."
+      },
+      "kind": "debug",
+      "inputs": [
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "S",
+        "C"
+      ],
+      "target": {
+        "table": {
+          "S": "0110",
+          "C": "0001"
+        }
+      },
+      "constraints": {
+        "allowedGates": [
+          "NOT",
+          "AND",
+          "OR",
+          "XOR",
+          "NAND",
+          "NOR",
+          "XNOR"
+        ],
+        "maxGates": null
+      },
+      "stars": {
+        "gates": 2
+      },
+      "hints": [
+        {
+          "ru": "Проверьте сумму при A = B = 1.",
+          "en": "Check the sum for A = B = 1."
+        }
+      ],
+      "start": {
+        "gates": [
+          {
+            "id": 1,
+            "kind": "INPUT",
+            "variable": "A",
+            "x": 40,
+            "y": 40
+          },
+          {
+            "id": 2,
+            "kind": "INPUT",
+            "variable": "B",
+            "x": 40,
+            "y": 160
+          },
+          {
+            "id": 3,
+            "kind": "OR",
+            "x": 200,
+            "y": 40
+          },
+          {
+            "id": 4,
+            "kind": "AND",
+            "x": 200,
+            "y": 160,
+            "locked": true
+          },
+          {
+            "id": 5,
+            "kind": "OUTPUT",
+            "variable": "S",
+            "x": 360,
+            "y": 40
+          },
+          {
+            "id": 6,
+            "kind": "OUTPUT",
+            "variable": "C",
+            "x": 360,
+            "y": 160
+          }
+        ],
+        "wires": [
+          {
+            "id": 1,
+            "input": 0,
+            "to": 3,
+            "from": 1
+          },
+          {
+            "id": 2,
+            "input": 1,
+            "to": 3,
+            "from": 2
+          },
+          {
+            "id": 3,
+            "input": 0,
+            "to": 4,
+            "from": 1
+          },
+          {
+            "id": 4,
+            "input": 1,
+            "to": 4,
+            "from": 2
+          },
+          {
+            "id": 5,
+            "input": 0,
+            "to": 5,
+            "from": 3
+          },
+          {
+            "id": 6,
+            "input": 0,
+            "to": 6,
+            "from": 4
+          }
+        ]
+      }
+    },
+    {
+      "format": "logiclab-level",
+      "version": 1,
+      "id": "basics-15",
+      "title": {
+        "ru": "Перепутанные ветви",
+        "en": "Swapped branches"
+      },
+      "description": {
+        "ru": "Исправьте стартовую схему.",
+        "en": "Repair the starting circuit."
+      },
+      "kind": "debug",
+      "inputs": [
+        "S",
+        "A",
+        "B"
+      ],
+      "outputs": [
+        "Y"
+      ],
+      "target": {
+        "table": {
+          "Y": "00110101"
+        }
+      },
+      "constraints": {
+        "allowedGates": [
+          "NOT",
+          "AND",
+          "OR",
+          "XOR",
+          "NAND",
+          "NOR",
+          "XNOR"
+        ],
+        "maxGates": null
+      },
+      "stars": {
+        "gates": 4
+      },
+      "hints": [
+        {
+          "ru": "При S = 0 выбирается A.",
+          "en": "S = 0 selects A."
+        }
+      ],
+      "start": {
+        "gates": [
+          {
+            "id": 1,
+            "kind": "INPUT",
+            "variable": "S",
+            "x": 40,
+            "y": 40
+          },
+          {
+            "id": 2,
+            "kind": "INPUT",
+            "variable": "A",
+            "x": 40,
+            "y": 160
+          },
+          {
+            "id": 3,
+            "kind": "INPUT",
+            "variable": "B",
+            "x": 40,
+            "y": 280
+          },
+          {
+            "id": 4,
+            "kind": "NOT",
+            "x": 200,
+            "y": 40,
+            "locked": true
+          },
+          {
+            "id": 5,
+            "kind": "AND",
+            "x": 360,
+            "y": 40
+          },
+          {
+            "id": 6,
+            "kind": "AND",
+            "x": 200,
+            "y": 160
+          },
+          {
+            "id": 7,
+            "kind": "OR",
+            "x": 520,
+            "y": 40
+          },
+          {
+            "id": 8,
+            "kind": "OUTPUT",
+            "variable": "Y",
+            "x": 680,
+            "y": 40
+          }
+        ],
+        "wires": [
+          {
+            "id": 1,
+            "input": 0,
+            "to": 4,
+            "from": 1
+          },
+          {
+            "id": 2,
+            "input": 0,
+            "to": 5,
+            "from": 4
+          },
+          {
+            "id": 3,
+            "input": 1,
+            "to": 5,
+            "from": 3
+          },
+          {
+            "id": 4,
+            "input": 0,
+            "to": 6,
+            "from": 1
+          },
+          {
+            "id": 5,
+            "input": 1,
+            "to": 6,
+            "from": 2
+          },
+          {
+            "id": 6,
+            "input": 0,
+            "to": 7,
+            "from": 5
+          },
+          {
+            "id": 7,
+            "input": 1,
+            "to": 7,
+            "from": 6
+          },
+          {
+            "id": 8,
+            "input": 0,
+            "to": 8,
+            "from": 7
+          }
+        ]
+      }
+    },
+    {
+      "format": "logiclab-level",
+      "version": 1,
+      "id": "basics-16",
+      "title": {
+        "ru": "Полный сумматор",
+        "en": "Full adder"
+      },
+      "description": {
+        "ru": "Воспроизведите таблицу истинности.",
+        "en": "Reproduce the truth table."
+      },
+      "kind": "table",
+      "inputs": [
+        "A",
+        "B",
+        "K"
+      ],
+      "outputs": [
+        "S",
+        "C"
+      ],
+      "target": {
+        "table": {
+          "S": "01101001",
+          "C": "00010111"
+        }
+      },
+      "constraints": {
+        "allowedGates": [
+          "NOT",
+          "AND",
+          "OR",
+          "XOR",
+          "NAND",
+          "NOR",
+          "XNOR"
+        ],
+        "maxGates": null
+      },
+      "stars": {
+        "gates": 5
+      },
+      "hints": [
+        {
+          "ru": "Переиспользуйте сумму первых двух входов.",
+          "en": "Reuse the sum of the first two inputs."
+        }
+      ],
+      "start": null
+    }
+  ]
+}
