@@ -3,6 +3,7 @@ name: CI
 on:
   push:
     branches: [development, master, main]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 
@@ -47,8 +48,8 @@ jobs:
             compiler: msvc
             cc: cl
             cxx: cl
-            c_flags: /W4 /WX
-            cxx_flags: /W4 /WX
+            c_flags: /W4 /WX /utf-8
+            cxx_flags: /W4 /WX /utf-8 /EHsc
             sanitizers: false
     env:
       CC: ${{ matrix.cc }}
@@ -98,23 +99,30 @@ jobs:
             build/**/lexer_test*
             build/**/parser_test*
             build/**/ffi_test*
+            build/**/simplify_test*
 
   app:
     name: Tauri app / ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 30
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
         include:
           - os: ubuntu-24.04
-            artifact_path: app/src-tauri/target/debug/logiclab-app
+            artifact_path: app/src-tauri/target/debug/LogicLab
+            bundle: deb
+            installer: deb/*.deb
             run_lints: true
           - os: macos-latest
-            artifact_path: app/src-tauri/target/debug/logiclab-app
+            artifact_path: app/src-tauri/target/debug/LogicLab
+            bundle: dmg
+            installer: dmg/*.dmg
             run_lints: false
           - os: windows-latest
-            artifact_path: app/src-tauri/target/debug/logiclab-app.exe
+            artifact_path: app/src-tauri/target/debug/LogicLab.exe
+            bundle: nsis
+            installer: nsis/*-setup.exe
             run_lints: false
     env:
       CARGO_TERM_COLOR: always
@@ -149,7 +157,7 @@ jobs:
         run: bun install --frozen-lockfile
       - name: Lint frontend
         if: matrix.run_lints
-        run: bun run lint
+        run: bun run lint --deny-warnings
       - name: Test editor logic
         run: bun test
       # The Tauri crate embeds app/dist, so the frontend is built before any cargo step.
@@ -171,3 +179,38 @@ jobs:
           name: app-${{ matrix.os }}
           if-no-files-found: error
           path: ${{ matrix.artifact_path }}
+
+      - name: Verify release version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: bun -e "if ('v' + require('./src-tauri/tauri.conf.json').version !== process.env.GITHUB_REF_NAME) process.exit(1)"
+      - name: Package installer
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: bun run tauri build --bundles ${{ matrix.bundle }} -- --locked
+      - name: Upload installer
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v4
+        with:
+          name: installer-${{ matrix.os }}
+          if-no-files-found: error
+          path: app/src-tauri/target/release/bundle/${{ matrix.installer }}
+
+  release:
+    name: Publish installers
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [core, app]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: installer-*
+          path: installers
+          merge-multiple: true
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "LogicLab ${GITHUB_REF_NAME#v}" \
+            --notes-file "docs/releases/$GITHUB_REF_NAME.md" installers/*
