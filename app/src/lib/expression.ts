@@ -120,3 +120,37 @@ export function collectHighlight(outputId: number | null, connections: Connectio
 export function currentRow(inputs: PlacedGate[]) {
 	return inputs.reduce((row, input) => row * 2 + (input.value ? 1 : 0), 0);
 }
+
+/**
+ * Current signal on the output of every gate (inputs included): true/false, or null while
+ * some pin it depends on is unconnected. Wires are coloured by the signal of their source.
+ */
+export function computeSignals(placedGates: PlacedGate[], connections: Connection[]): Map<number, boolean | null> {
+	const byId = new Map(placedGates.map((gate) => [gate.id, gate]));
+	const incoming = incomingByTarget(connections);
+	const signals = new Map<number, boolean | null>();
+
+	function signal(id: number, path: Set<number>): boolean | null {
+		if (signals.has(id)) return signals.get(id) ?? null;
+		const gate = byId.get(id);
+		if (!gate || path.has(id)) return null;
+		let value: boolean | null;
+		if (gate.kind === "INPUT") value = gate.value;
+		else {
+			const nextPath = new Set(path).add(id);
+			const wires = incoming.get(id) ?? [];
+			const pins = Array.from({ length: gate.inputs }, (_, index) => {
+				const wire = wires.find((item) => item.input === index);
+				return wire ? signal(wire.from, nextPath) : null;
+			});
+			value = pins.some((pin) => pin === null) ? null
+				: gate.kind === "OUTPUT" ? pins[0]
+				: evaluate(gate.kind, Boolean(pins[0]), Boolean(pins[1]));
+		}
+		signals.set(id, value);
+		return value;
+	}
+
+	placedGates.forEach((gate) => signal(gate.id, new Set()));
+	return signals;
+}

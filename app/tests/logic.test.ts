@@ -1,9 +1,10 @@
 import { beforeEach, describe, expect, test } from "bun:test";
 import { STORAGE_KEY, gateItems } from "../src/constants";
-import { MAX_FORMULA_LENGTH, buildExpressionData, collectHighlight, currentRow } from "../src/lib/expression";
-import { findFreeSlot, gateHeight, gateWidth } from "../src/lib/geometry";
+import { MAX_FORMULA_LENGTH, buildExpressionData, collectHighlight, computeSignals, currentRow } from "../src/lib/expression";
+import { findFreeSlot, gateHeight, gateWidth, gatesBounds, roundedPath, segmentsOf, wireRoute } from "../src/lib/geometry";
+import { translate } from "../src/i18n";
 import { wouldCreateCycle } from "../src/lib/graph";
-import { inputName, outputName } from "../src/lib/names";
+import { freeInputName, inputName, outputName } from "../src/lib/names";
 import { loadWorkspace } from "../src/lib/storage";
 import type { Connection, GateKind, PlacedGate } from "../src/types";
 
@@ -152,5 +153,114 @@ describe("saved workspace", () => {
 		});
 		expect(workspace.placedGates?.map((item) => item.id)).toEqual([5, 7]);
 		expect(workspace).toMatchObject({ nextId: 8, nextWireId: 1, nextVariable: 2 });
+	});
+});
+
+describe("signals", () => {
+	test("every gate carries its current value; unfinished gates are unknown", () => {
+		const d = gate("INPUT", { variable: "D", value: true }), b = gate("INPUT", { variable: "B", value: true });
+		const not = gate("NOT"), xor = gate("XOR"), out = gate("OUTPUT", { variable: "Y" }), open = gate("AND");
+		const wires = [wire(b, not), wire(d, xor, 0), wire(not, xor, 1), wire(xor, out), wire(d, open, 0)];
+		const signals = computeSignals([d, b, not, xor, out, open], wires);
+		expect(signals.get(not.id)).toBe(false);
+		expect(signals.get(xor.id)).toBe(true);
+		expect(signals.get(out.id)).toBe(true);
+		expect(signals.get(open.id)).toBe(null);
+	});
+
+	test("new gates land on the grid", () => {
+		const slot = findFreeSlot([], definition("AND"), 760);
+		expect(slot.x % 20).toBe(0);
+		expect(slot.y % 20).toBe(0);
+	});
+});
+
+describe("wire routing", () => {
+	const inside = (point: { x: number; y: number }, gate: PlacedGate) =>
+		point.x > gate.x && point.x < gate.x + gateWidth(gate.kind) && point.y > gate.y && point.y < gate.y + gateHeight(gate.kind);
+
+	test("a forward wire turns once, on the grid", () => {
+		const source = gate("INPUT", { x: 0, y: 0 }), target = gate("AND", { x: 200, y: 100 });
+		const route = wireRoute(source, target, 1);
+		expect(route).toHaveLength(4);
+		for (const point of route) { expect(point.x % 20).toBe(0); expect(point.y % 20).toBe(0); }
+	});
+
+	test("a backward wire goes around the target instead of through it", () => {
+		const target = gate("XOR", { x: 100, y: 100 }), source = gate("AND", { x: 300, y: 0 });
+		const route = wireRoute(source, target, 1);
+		expect(route.length).toBeGreaterThan(4);
+		// Sample every segment: no point of the wire may lie inside the target's body.
+		for (let index = 1; index < route.length; index += 1) {
+			for (let step = 0; step <= 10; step += 1) {
+				const point = { x: route[index - 1].x + (route[index].x - route[index - 1].x) * step / 10, y: route[index - 1].y + (route[index].y - route[index - 1].y) * step / 10 };
+				expect(inside(point, target)).toBe(false);
+			}
+		}
+	});
+
+	test("rounded path drops repeated and collinear points", () => {
+		expect(roundedPath([{ x: 0, y: 0 }, { x: 0, y: 0 }, { x: 10, y: 0 }, { x: 20, y: 0 }])).toBe("M 0 0 L 20 0");
+	});
+
+	test("bounds of gates", () => {
+		expect(gatesBounds([])).toBe(null);
+		expect(gatesBounds([gate("INPUT", { x: 20, y: 40 }), gate("AND", { x: 100, y: 0 })])).toEqual({ x: 20, y: 0, width: 200, height: 80 });
+	});
+});
+
+describe("i18n", () => {
+	test("both languages fill placeholders", () => {
+		expect(translate("toolbar.stats", { n: 5, m: 4 }, "ru")).toBe("Элементы: 5 · Соединения: 4");
+		expect(translate("toolbar.stats", { n: 5, m: 4 }, "en")).toBe("Elements: 5 · Wires: 4");
+	});
+});
+
+describe("wire routing around obstacles", () => {
+	test("a forward wire picks a lane that does not cross a gate in between", () => {
+		const d = gate("INPUT", { x: 0, y: 0 }), xor = gate("XOR", { x: 180, y: -20 }), and = gate("AND", { x: 420, y: 200 });
+		const route = wireRoute(d, and, 0, [d, xor, and]);
+		const box = { left: xor.x, top: xor.y, right: xor.x + gateWidth("XOR"), bottom: xor.y + gateHeight("XOR") };
+		for (let index = 1; index < route.length; index += 1) {
+			const [a, b] = [route[index - 1], route[index]];
+			const overlaps = Math.min(a.x, b.x) < box.right && Math.max(a.x, b.x) > box.left && Math.min(a.y, b.y) < box.bottom && Math.max(a.y, b.y) > box.top;
+			expect(overlaps).toBe(false);
+		}
+	});
+});
+
+describe("wires do not run along each other", () => {
+	test("crossed inputs: the later wire leaves the lane taken by the other gate's wire", () => {
+		// a (top) feeds the lower pin and b (bottom) the upper one: by default both would use the same lane.
+		const a = gate("INPUT", { x: 0, y: 0 }), b = gate("INPUT", { x: 0, y: 200 }), and = gate("AND", { x: 300, y: 80 });
+		const first = wireRoute(a, and, 1, [a, b, and]);
+		const second = wireRoute(b, and, 0, [a, b, and], segmentsOf(first, a.id));
+		const verticals = (route: { x: number; y: number }[]) => route.slice(1).flatMap((p, i) =>
+			p.x === route[i].x && p.y !== route[i].y ? [{ x: p.x, low: Math.min(p.y, route[i].y), high: Math.max(p.y, route[i].y) }] : []);
+		for (const v of verticals(second)) {
+			for (const w of verticals(first)) {
+				expect(v.x === w.x && Math.min(v.high, w.high) > Math.max(v.low, w.low)).toBe(false);
+			}
+		}
+		expect(verticals(wireRoute(b, and, 0, [a, b, and])).some((v) => verticals(first).some((w) => v.x === w.x))).toBe(true);
+	});
+});
+
+describe("pasted inputs get free names", () => {
+	test("names already taken are skipped", () => {
+		const taken = ["A", "B", "D"].map((variable) => gate("INPUT", { variable }));
+		expect(freeInputName(2, taken)).toEqual({ name: "C", index: 2 });
+		expect(freeInputName(3, taken)).toEqual({ name: "E", index: 4 });
+	});
+});
+
+describe("key bindings", () => {
+	test("formatting and accelerators", async () => {
+		const { formatBinding, toAccelerator, keyName } = await import("../src/keymap");
+		expect(keyName("KeyA")).toBe("A");
+		expect(keyName("Digit1")).toBe("1");
+		expect(keyName("ShiftLeft")).toBe(null);
+		expect(toAccelerator("Mod+Shift+=")).toBe("CmdOrCtrl+Shift+Equal");
+		expect(["^⇧L", "⌘⇧L"]).toContain(formatBinding("Mod+Shift+L"));
 	});
 });
