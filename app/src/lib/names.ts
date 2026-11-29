@@ -13,8 +13,16 @@ export function outputName(placedGates: PlacedGate[]) {
 	return index === 0 ? "Y" : `Y${index}`;
 }
 
+/** First input name from the `nextVariable`-th on (A…Z, X1, …) that no existing input uses. */
+export function freeInputName(nextVariable: number, placedGates: PlacedGate[]) {
+	const taken = new Set(placedGates.filter((gate) => gate.kind === "INPUT").map((gate) => gate.variable));
+	let index = nextVariable;
+	while (taken.has(inputName(index))) index += 1;
+	return { name: inputName(index), index };
+}
+
 export function terminalName(definition: GateDefinition, nextVariable: number, placedGates: PlacedGate[]) {
-	if (definition.kind === "INPUT") return inputName(nextVariable);
+	if (definition.kind === "INPUT") return freeInputName(nextVariable, placedGates).name;
 	if (definition.kind === "OUTPUT") return outputName(placedGates);
 	return "";
 }

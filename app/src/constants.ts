@@ -14,11 +14,10 @@ export const gateItems: GateDefinition[] = [
 	{ kind: "XNOR", name: "XNOR", symbol: "⊙", inputs: 2 },
 ];
 
-export const NODE_WIDTH = 118;
-export const NODE_HEIGHT = 96;
-export const INPUT_WIDTH = 92;
-export const INPUT_HEIGHT = 70;
-
-/** Canvas width assumed before the canvas element is mounted. */
-export const DEFAULT_CANVAS_WIDTH = 760;
-export const MIN_CANVAS_HEIGHT = 540;
+/** Canvas grid step. Gate sizes and pin offsets are multiples of it, so pins of snapped gates sit on grid lines. */
+export const GRID = 20;
+export const NODE_WIDTH = 120;
+export const NODE_HEIGHT = 80;
+/** Inputs and outputs (terminals). */
+export const TERMINAL_WIDTH = 80;
+export const TERMINAL_HEIGHT = 40;
