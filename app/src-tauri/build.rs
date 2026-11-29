@@ -18,6 +18,8 @@ fn build_core() {
         "parser.cpp",
         "parser.hpp",
         "token.hpp",
+        "simplify.cpp",
+        "simplify.hpp",
         "miho_c.cpp",
         "miho_c.h",
     ] {
@@ -27,7 +29,9 @@ fn build_core() {
         .cpp(true)
         .std("c++20")
         .include(&core)
-        .files(["lexer.cpp", "parser.cpp", "miho_c.cpp"].map(|file| core.join(file)))
+        .files(
+            ["lexer.cpp", "parser.cpp", "simplify.cpp", "miho_c.cpp"].map(|file| core.join(file)),
+        )
         .compile("miho_core");
 }
 
