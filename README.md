@@ -154,7 +154,7 @@ GitHub Actions запускается при push в `development`, `master`, `m
 
 ## Релизы
 
-[Скачать LogicLab для Windows, macOS или Ubuntu](https://github.com/cr1phy/qq/releases/latest).
+[Скачать LogicLab для Windows, macOS или Ubuntu](https://github.com/cr1phy/miho_project/releases/latest).
 
 Для выпуска версии обновите версию приложения, добавьте описание в
 `docs/releases/vX.Y.Z.md` и отправьте тег `vX.Y.Z`. После проверок ядра и приложения
