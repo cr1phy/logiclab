@@ -1,5 +1,6 @@
 import { STORAGE_KEY, gateItems } from "../constants";
 import type { Connection, PlacedGate, SavedWorkspace } from "../types";
+import { snapToGrid } from "./geometry";
 import { wouldCreateCycle } from "./graph";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -21,11 +22,11 @@ function parseGates(raw: unknown): PlacedGate[] {
 		seenIds.add(gate.id);
 		// Restore the canonical label and pin count for each gate kind. This repairs stale
 		// or mismatched metadata saved by earlier prototype builds.
-		return [{ ...definition, id: gate.id, x: gate.x, y: gate.y, variable: gate.variable, value: gate.value }];
+		return [{ ...definition, id: gate.id, x: Math.max(0, snapToGrid(gate.x)), y: Math.max(0, snapToGrid(gate.y)), variable: gate.variable, value: gate.value }];
 	});
 }
 
-function parseConnections(raw: unknown, placedGates: PlacedGate[]): Connection[] {
+export function parseConnections(raw: unknown, placedGates: PlacedGate[]): Connection[] {
 	if (!Array.isArray(raw)) return [];
 	const gatesById = new Map(placedGates.map((gate) => [gate.id, gate]));
 	const candidates = raw.filter((wire): wire is Connection =>

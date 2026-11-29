@@ -13,7 +13,7 @@ export type TableState =
 	| { status: "pending" }
 	| { status: "ready"; rows: boolean[] }
 	/** `fromCore` is true when the core itself rejected the formula, false for limits of the editor. */
-	| { status: "error"; message: string; fromCore: boolean };
+	| { status: "error"; message: string; fromCore: boolean; code?: "too-long" | "too-many"; count?: number };
 export type ExpressionData = { inputs: PlacedGate[]; outputs: OutputExpression[] };
 export type Highlight = { gateIds: Set<number>; wireIds: Set<number> };
 
