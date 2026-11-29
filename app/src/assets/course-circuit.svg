@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 312 136" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Gate outlines follow the 0.5.5.6 schematic symbols. -->
+  <g stroke="#92b9e2" stroke-width="2">
+    <path d="M8 38h55m-55 36h55m66-18h40V38h40m-164 70h134V74h30"/>
+    <path d="M63 23h33a33 33 0 0 1 0 66H63Z"/>
+    <path d="M201 23q24 33 0 66 49-3 70-33-21-30-70-33Z"/>
+  </g>
+  <g stroke="#9fe4d2" stroke-width="2">
+    <path d="M271 56h33"/>
+    <circle cx="304" cy="56" r="4" fill="#223e52"/>
+  </g>
+  <g fill="#b5cde5">
+    <circle cx="8" cy="38" r="3"/><circle cx="8" cy="74" r="3"/><circle cx="45" cy="108" r="3"/>
+  </g>
+</svg>
